@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서울 여행 도구 모음</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1c232d;
+      --ink: #ffffff;
+      --muted: #9aa4b2;
+      --line: #262d38;
+
+      --blue: #4f8cff;
+      --mint: #2ec4a0;
+      --coral: #ff6b7a;
+
+      --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+              "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 88px 24px 56px;
+    }
+    header { margin-bottom: 48px; }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      color: #fff;
+    }
+    header p {
+      margin: 0;
+      max-width: 30em;
+      color: var(--muted);
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      --accent: var(--blue);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 28px 26px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: inherit;
+      text-decoration: none;
+      transition: background-color .2s, border-color .2s, transform .2s;
+    }
+    .card.mint  { --accent: var(--mint); }
+    .card.coral { --accent: var(--coral); }
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 22px;
+      border-radius: 16px;
+      background: var(--accent);
+      color: #0d1117;
+    }
+    .icon svg { width: 26px; height: 26px; }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+      color: #fff;
+    }
+    .card p {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: .97rem;
+      letter-spacing: -0.01em;
+    }
+    .go {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: .95rem;
+      font-weight: 650;
+      transition: gap .2s;
+    }
+    .go svg { width: 16px; height: 16px; }
+    .card:hover .go { gap: 12px; }
+
+    footer {
+      margin-top: 44px;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 24px 22px 22px; }
+      .wrap { padding-top: 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .go { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>서울 여행 도구 모음</h1>
+      <p>길 찾기, 날씨, 문화유산 탐방까지. 아래에서 보고 싶은 페이지를 눌러 주세요.</p>
+    </header>
+
+    <ul class="grid">
+      <li>
+        <a class="card" href="./Navigation/Seoul_GoogleMaps_GPS_Navigation.html">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </span>
+          <h2>서울 길찾기</h2>
+          <p>Google Maps 기반으로 서울 안에서 출발지와 목적지 경로를 찾습니다.</p>
+          <span class="go">열기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="card mint" href="./Weather/weather.html">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2.5v1.2M2.5 8.5h1.2M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M8 20h9a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.2 13.2 3.4 3.4 0 0 0 8 20z"/></svg>
+          </span>
+          <h2>통합 날씨 대시보드</h2>
+          <p>도시를 검색해 날씨를 확인하고 단위를 바꿔 볼 수 있습니다.</p>
+          <span class="go">열기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="card coral" href="./경복궁앱/Gyeongbokgung.html">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5C6 9 8.5 7 12 3c3.5 4 6 6 9.5 6.5"/><path d="M5 10v9M19 10v9M9 12v7M15 12v7M3 19h18"/><path d="M12 12v7"/></svg>
+          </span>
+          <h2>경복궁 문화유산 탐방</h2>
+          <p>궁궐 소개와 영상, 음악, 갤러리를 한곳에서 둘러봅니다.</p>
+          <span class="go">열기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <footer>각 페이지에서 뒤로 가기를 누르면 이 목록으로 돌아옵니다.</footer>
+  </main>
+</body>
+</html>
